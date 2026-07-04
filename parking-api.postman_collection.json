@@ -1,0 +1,87 @@
+{
+  "info": {
+    "name": "Parking API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET Available Spaces (public)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "http://localhost:8080/api/spaces/available", "host": ["localhost"], "port": "8080", "path": ["api", "spaces", "available"] }
+      }
+    },
+    {
+      "name": "POST Register Entry (private)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{access_token}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"plate\": \"ABC-123\",\n  \"spaceId\": 1\n}" },
+        "url": { "raw": "http://localhost:8080/api/entry", "host": ["localhost"], "port": "8080", "path": ["api", "entry"] }
+      }
+    },
+    {
+      "name": "PUT Register Exit (private)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{access_token}}" }
+        ],
+        "url": { "raw": "http://localhost:8080/api/exit/1", "host": ["localhost"], "port": "8080", "path": ["api", "exit", "1"] }
+      }
+    },
+    {
+      "name": "POST Register Entry - No Token (401)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"plate\": \"ABC-123\",\n  \"spaceId\": 1\n}" },
+        "url": { "raw": "http://localhost:8080/api/entry", "host": ["localhost"], "port": "8080", "path": ["api", "entry"] }
+      }
+    },
+    {
+      "name": "POST Register Entry - Space Not Found (404)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{access_token}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"plate\": \"ABC-123\",\n  \"spaceId\": 999\n}" },
+        "url": { "raw": "http://localhost:8080/api/entry", "host": ["localhost"], "port": "8080", "path": ["api", "entry"] }
+      }
+    },
+    {
+      "name": "POST Register Entry - Space Occupied (409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{access_token}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"plate\": \"XYZ-999\",\n  \"spaceId\": 1\n}" },
+        "url": { "raw": "http://localhost:8080/api/entry", "host": ["localhost"], "port": "8080", "path": ["api", "entry"] }
+      }
+    },
+    {
+      "name": "PUT Register Exit - Ticket Not Found (404)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+        "url": { "raw": "http://localhost:8080/api/exit/999", "host": ["localhost"], "port": "8080", "path": ["api", "exit", "999"] }
+      }
+    },
+    {
+      "name": "PUT Register Exit - Ticket Already Closed (409)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+        "url": { "raw": "http://localhost:8080/api/exit/1", "host": ["localhost"], "port": "8080", "path": ["api", "exit", "1"] }
+      }
+    }
+  ]
+}

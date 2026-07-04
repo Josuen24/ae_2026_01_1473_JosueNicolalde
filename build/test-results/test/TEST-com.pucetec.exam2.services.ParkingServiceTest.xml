@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pucetec.exam2.services.ParkingServiceTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-07-04T16:55:38.889Z" hostname="L203-24" time="2.166">
+  <properties/>
+  <testcase name="registerEntry lanza SpaceNotAvailableException cuando el espacio esta ocupado()" classname="com.pucetec.exam2.services.ParkingServiceTest" time="2.032"/>
+  <testcase name="getAvailableSpaces retorna lista de espacios disponibles()" classname="com.pucetec.exam2.services.ParkingServiceTest" time="0.061"/>
+  <testcase name="registerExit lanza TicketAlreadyClosedException cuando el ticket ya esta cerrado()" classname="com.pucetec.exam2.services.ParkingServiceTest" time="0.009"/>
+  <testcase name="registerEntry retorna TicketResponse cuando el espacio existe y esta disponible()" classname="com.pucetec.exam2.services.ParkingServiceTest" time="0.024"/>
+  <testcase name="getAvailableSpaces retorna lista vacia cuando no hay espacios disponibles()" classname="com.pucetec.exam2.services.ParkingServiceTest" time="0.01"/>
+  <testcase name="registerEntry lanza SpaceNotFoundException cuando el espacio no existe()" classname="com.pucetec.exam2.services.ParkingServiceTest" time="0.006"/>
+  <testcase name="registerExit retorna TicketResponse con exitTime cuando el ticket existe y esta abierto()" classname="com.pucetec.exam2.services.ParkingServiceTest" time="0.008"/>
+  <testcase name="registerExit lanza TicketNotFoundException cuando el ticket no existe()" classname="com.pucetec.exam2.services.ParkingServiceTest" time="0.008"/>
+  <system-out><![CDATA[11:55:40.876 [Test worker] INFO com.pucetec.exam2.services.ParkingService -- Registering entry for plate ABC-123 in space 2
+11:55:40.977 [Test worker] INFO com.pucetec.exam2.services.ParkingService -- Fetching available spaces
+11:55:40.990 [Test worker] INFO com.pucetec.exam2.services.ParkingService -- Registering exit for ticket 2
+11:55:41.006 [Test worker] INFO com.pucetec.exam2.services.ParkingService -- Registering entry for plate ABC-123 in space 1
+11:55:41.028 [Test worker] INFO com.pucetec.exam2.services.ParkingService -- Fetching available spaces
+11:55:41.035 [Test worker] INFO com.pucetec.exam2.services.ParkingService -- Registering entry for plate ABC-123 in space 99
+11:55:41.043 [Test worker] INFO com.pucetec.exam2.services.ParkingService -- Registering exit for ticket 1
+11:55:41.052 [Test worker] INFO com.pucetec.exam2.services.ParkingService -- Registering exit for ticket 99
+]]></system-out>
+  <system-err><![CDATA[Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build what is described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\Estudiante\.gradle\caches\modules-2\files-2.1\net.bytebuddy\byte-buddy-agent\1.15.11\a38b16385e867f59a641330f0362ebe742788ed8\byte-buddy-agent-1.15.11.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>
